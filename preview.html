@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23's Christmas Party 🎄</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cream: #fffaf0;
+    --pink: #f7b9bd;
+    --red: #d85d65;
+    --green: #789d7c;
+    --darkgreen: #496d53;
+    --yellow: #f4d88c;
+    --brown: #956c56;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: #f8e8df;
+    color: #52634f;
+    overflow-x: hidden;
+    padding-bottom: 30px;
+}
+
+/* Background decoration */
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 15%, #fff5e4 0, transparent 35%),
+      radial-gradient(circle at 90% 85%, #f6d5d7 0, transparent 35%);
+    z-index: -2;
+}
+
+.floating {
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    animation: float 5s ease-in-out infinite;
+    opacity: .7;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+/* Snow */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    animation: snowfall linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(35px) rotate(180deg);
+    }
+}
+
+/* Layout */
+.container {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.card {
+    background: var(--cream);
+    border: 3px solid #e9c7a7;
+    border-radius: 30px;
+    padding: 30px 23px;
+    text-align: center;
+    position: relative;
+    box-shadow: 5px 7px 0 #dfb9a8;
+}
+
+/* Doodle border */
+.card::before {
+    content: "✦  ♡  ✦  ♡  ✦  ♡  ✦";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    color: #e6a8a7;
+    font-size: 13px;
+    letter-spacing: 8px;
+}
+
+.hero-art {
+    font-size: 48px;
+    margin-top: 25px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.small-title {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--red);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--red);
+    font-size: clamp(37px, 8vw, 55px);
+    line-height: 1.12;
+    margin: 15px 0;
+    text-shadow: 2px 3px 0 #f6d9bb;
+}
+
+.subtitle {
+    font-family: 'Baloo 2', cursive;
+    font-size: 19px;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.decoration {
+    font-size: 22px;
+    margin: 22px 0;
+    letter-spacing: 8px;
+}
+
+.intro {
+    font-size: 13px;
+    line-height: 2;
+    color: #71816a;
+}
+
+/* Date */
+.date {
+    background: #f8d9d7;
+    border: 2px dashed #d77b7d;
+    border-radius: 23px;
+    padding: 23px 12px;
+    margin: 25px 0;
+}
+
+.date .day {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(25px, 6vw, 35px);
+    color: #b74f57;
+    margin: 7px 0;
+}
+
+.date p {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #a45e5e;
+}
+
+/* Information cards */
+.section {
+    background: white;
+    border: 2px dashed #e6cdb6;
+    border-radius: 22px;
+    padding: 21px;
+    margin-top: 17px;
+    text-align: left;
+    box-shadow: 3px 4px 0 #f0e2d3;
+}
+
+.section h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--red);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.section p {
+    font-size: 13px;
+    line-height: 2;
+    color: #63775f;
+}
+
+/* Dress code */
+.colors {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.color-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.color {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #e6d5c4;
+}
+
+/* Notes */
+.note {
+    background: #fff5e9;
+    border: 1px solid #f0d7b9;
+    border-radius: 15px;
+    padding: 14px;
+    margin-top: 13px;
+    font-size: 12px;
+    line-height: 2;
+    color: #6d7660;
+}
+
+.note strong {
+    color: #b95760;
+    font-size: 14px;
+}
+
+/* Music */
+.music {
+    margin: 27px auto;
+    padding: 20px;
+    background: #e7efdf;
+    border: 2px dashed #a9c09e;
+    border-radius: 22px;
+}
+
+.music p {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.music button {
+    background: #789d7c;
+    color: white;
+    border: 0;
+    padding: 13px 24px;
+    border-radius: 30px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #55785b;
+    transition: .2s;
+}
+
+.music button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* Footer */
+.footer {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 29px;
+    color: var(--red);
+    margin-top: 25px;
+}
+
+.footer-small {
+    font-size: 11px;
+    color: #8a957c;
+    line-height: 2;
+    margin-top: 10px;
+}
+
+.bottom-art {
+    font-size: 36px;
+    margin-top: 20px;
+}
+
+@media(max-width:480px) {
+    .container {
+        margin: 12px auto;
+        padding: 10px;
+    }
+
+    .card {
+        padding: 28px 17px;
+    }
+
+    .section {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- Floating decorations -->
+<div class="floating" style="top:8%;left:4%;font-size:25px">⭐</div>
+<div class="floating" style="top:25%;right:4%;font-size:24px">🎀</div>
+<div class="floating" style="top:65%;left:3%;font-size:22px">❄️</div>
+<div class="floating" style="top:85%;right:5%;font-size:27px">🍬</div>
+
+<!-- Snowfall -->
+<script>
+for(let i=0; i<35; i++){
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = Math.random() > .5 ? "❄" : "✦";
+    snow.style.left = Math.random()*100+"%";
+    snow.style.animationDuration = (6+Math.random()*9)+"s";
+    snow.style.animationDelay = Math.random()*8+"s";
+    snow.style.fontSize = (9+Math.random()*12)+"px";
+    document.body.appendChild(snow);
+}
+</script>
+
+<div class="container">
+<div class="card">
+
+<!-- HEADER -->
+<div class="hero-art">🎄 🎁 🧸</div>
+
+<p class="small-title">YOU'RE INVITED TO</p>
+
+<h1>
+Welcome to our<br>
+23's Christmas<br>
+Party!!
+</h1>
+
+<p class="subtitle">
+Good food, great friends & Christmas magic. ✨
+</p>
+
+<div class="decoration">♡ ✦ ♡ ✦ ♡</div>
+
+<p class="intro">
+It's the most wonderful time of the year! ❤️<br>
+Let's get together for a little Christmas celebration.<br>
+A night filled with delicious food, laughter,<br>
+surprises, gifts and unforgettable memories.<br><br>
+Let's make this Christmas one to remember!
+</p>
+
+<!-- DATE -->
+<div class="date">
+<p>THURSDAY</p>
+<div class="day">17 DECEMBER 2026</div>
+<p>7:00 PM ONWARDS</p>
+</div>
+
+<!-- VENUE -->
+<div class="section">
+<h2>📍 Where to Meet?</h2>
+<p>
+<strong>Jazz Suite @ VivaCity</strong><br>
+Kuching, Sarawak
+</p>
+</div>
+
+<!-- DRESS CODE -->
+<div class="section">
+<h2>👗 Dress Code</h2>
+<p>Let's dress up in our Christmas colours!</p>
+
+<div class="colors">
+<div class="color-item">
+<div class="color" style="background:#79513b"></div>
+Brown
+</div>
+
+<div class="color-item">
+<div class="color" style="background:#e8bd39"></div>
+Yellow
+</div>
+
+<div class="color-item">
+<div class="color" style="background:#ffffff"></div>
+White
+</div>
+
+<div class="color-item">
+<div class="color" style="background:#a52232"></div>
+Red
+</div>
+
+<div class="color-item">
+<div class="color" style="background:#286342"></div>
+Green
+</div>
+
+<div class="color-item">
+<div class="color" style="background:#e9a6b8"></div>
+Pink
+</div>
+</div>
+
+<p style="text-align:center">
+Choose any of these colours and bring your Christmas vibes! ✨
+</p>
+</div>
+
+<!-- GIFT EXCHANGE -->
+<div class="section">
+<h2>🎁 Gift Exchange</h2>
+<p>Let's spread some Christmas joy through a little gift exchange!</p>
+
+<div class="note">
+<strong>🎀 Gift Budget: RM30 – RM40</strong><br><br>
+Please prepare one gift within the budget for the person you draw.
+</div>
+
+<div class="note">
+<strong>💌 A Little Letter for You</strong><br><br>
+Don't forget to write a heartfelt letter to the person you draw!
+
+It can be words of encouragement, appreciation,
+a reminder that they've worked hard, or simply
+something meaningful from your heart.
+
+Sometimes, the best gift is knowing that someone cares. ❤️
+</div>
+</div>
+
+<!-- POTLUCK -->
+<div class="section">
+<h2>🍰 Potluck Party</h2>
+<p>It's time to share the love through food!</p>
+
+<div class="note">
+<strong>🍴 Everyone brings ONE item:</strong><br><br>
+Each person is required to prepare one food item
+or drink to share with everyone.
+<br><br>
+Homemade, store-bought or your favourite treats —
+everything is welcome!
+</div>
+</div>
+
+<div class="decoration">♡ ✦ ♡ ✦ ♡</div>
+
+<!-- MUSIC PLAYER -->
+<div class="music">
+<p>🎶 Let's get into the Christmas mood! 🎄</p>
+
+<!-- MUSIC LOCATION:
+Upload christmas.mp3 into the same folder as index.html
+-->
+
+<audio id="christmasMusic" loop>
+    <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="toggleMusic()" id="musicButton">
+🎵 Play Christmas Music
+</button>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+Merry Christmas! ❤️
+</div>
+
+<p class="footer-small">
+Good food, great friends & Christmas magic.<br>
+May our hearts be full and our memories unforgettable.
+<br><br>
+WITH LOVE & JOY ✨
+<br><br>
+23's Christmas Party · 2026
+</p>
+
+<div class="bottom-art">
+🍪 🦌 🎄 🎀
+</div>
+
+</div>
+</div>
+
+<script>
+const music = document.getElementById("christmasMusic");
+const button = document.getElementById("musicButton");
+
+function toggleMusic() {
+    if(music.paused) {
+        music.play().then(() => {
+            button.innerHTML = "⏸ Pause Christmas Music";
+        }).catch(() => {
+            alert("Please check that christmas.mp3 is uploaded correctly.");
+        });
+    } else {
+        music.pause();
+        button.innerHTML = "🎵 Play Christmas Music";
+    }
+}
+</script>
+
+</body>
+</html>

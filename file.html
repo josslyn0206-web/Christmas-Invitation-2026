@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞聚会邀请函 🎄</title>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            /* 简单的雪花纹理背景 */
+            background-image: url('https://www.transparenttextures.com/patterns/snow.png');
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .invitation-card {
+            background: white;
+            border: 4px solid #c62828;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px 30px;
+            box-shadow: 0 10px 25px rgba(198, 40, 40, 0.15);
+            text-align: center;
+            position: relative;
+        }
+        h1 {
+            color: #c62828;
+            font-size: 2.2em;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #2e7d32;
+            font-size: 1.2em;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+        .details {
+            text-align: left;
+            background: #f9fbe7;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 6px solid #2e7d32;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+        .details p {
+            margin: 12px 0;
+        }
+        .highlight {
+            color: #c62828;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .footer {
+            margin-top: 25px;
+            font-size: 1em;
+            color: #666;
+            font-weight: bold;
+        }
+        /* 音乐播放器专属样式 */
+        .music-player {
+            margin-top: 25px;
+            padding: 15px;
+            background: #ffebee;
+            border-radius: 12px;
+            border: 2px dashed #c62828;
+        }
+        .music-player p {
+            margin: 0 0 10px 0;
+            color: #c62828;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-card">
+        <h1>🎄 圣诞节聚会邀请函 🎅</h1>
+        <p class="subtitle">一起庆祝这个充满爱与温暖的节日吧！</p>
+
+        <div class="details">
+            <p>📅 <strong>时间：</strong> 2026年12月17日 (星期四) 晚上 7:00</p>
+            <p>📍 <strong>地点：</strong> Jazz Suite @ VivaCity, Kuching</p>
+            <p>👗 <strong>Dress Code：</strong> 棕色 / 黄色 / 白色 / 红色 / 绿色 / 粉色</p>
+            <hr style="border:0; border-top:1px dashed #ccc; margin: 20px 0;">
+            <p>🎁 <strong>交换礼物：</strong> 请准备一份预算在 <span class="highlight">RM30 - RM40</span> 以内的礼物。</p>
+            <p>💌 <strong>专属信件：</strong> 请为你抽到的朋友准备一封手写信（写一句加油的话，或者对TA说一声“这段时间辛苦啦”）。</p>
+            <p>🍽️ <strong>Potluck 模式：</strong> 每人需准备一样自己喜欢的食物或饮料，带来与大家共同分享。</p>
+        </div>
+
+        <!-- 👇 音乐播放器区域 👇 -->
+        <div class="music-player">
+            <p>🎵 点亮圣诞氛围 🎵</p>
+            <!-- 请将 src="YOUR_MUSIC_FILE.mp3" 中的文件名替换为你在 Github 上的音乐文件路径 -->
+            <audio controls autoplay loop>
+                <source src="YOUR_MUSIC_FILE.mp3" type="audio/mpeg">
+                您的浏览器不支持音频播放元素，请更换浏览器以聆听圣诞音乐。
+            </audio>
+        </div>
+        <!-- 👆 音乐播放器区域 👆 -->
+
+        <p class="footer">期待与你在浪漫的夜晚相聚，共享圣诞欢乐时光！❄️✨</p>
+    </div>
+</body>
+</html>
